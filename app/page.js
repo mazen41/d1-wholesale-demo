@@ -225,22 +225,76 @@ export default function Page(){
  const statusBadge=s=>s==="delivered"||s==="accepted"?"badge green":s==="cancelled"||s==="expired"||s==="rejected"?"badge":s==="pending"||s==="requested"?"badge amber":"badge blue";
 
  function Landing(){
+  const feats=[
+   ["🧾","#fff3e6",L("تسعير BOQ","BOQ quotes"),L("ارفع جدول الكميات أو اكتب الأصناف، واستلم عرضا مسعّرا صالحا ٧ أيام مع بدائل للأصناف غير المتوفرة.","Upload a bill of quantities or type lines; get a priced quote valid 7 days, with alternatives for unavailable items.")],
+   ["🔁","#e6f7fb",L("إعادة طلب فورية","One-tap reorder"),L("كرر طلبك السابق مع تنبيه فوري بأي سعر تغيّر أو مخزون انخفض قبل ما تأكد.","Repeat your last order with instant flags for price changes or low stock, before you confirm.")],
+   ["📦","#eaf7ef",L("كراتين وحد أدنى واضح","Clear cartons & MOQ"),L("محتوى الكرتونة والحد الأدنى وسعر شريحتك وكسر الكمية — كلها قبل ما تطلب.","Carton contents, MOQ, your tier price and qty breaks — all before you order.")],
+   ["🚚","#f1eafd",L("متابعة الطلب والائتمان","Order & credit tracking"),L("من التأكيد للتجهيز للشحن للتسليم، وحالة الدفع وحد الائتمان لحظة بلحظة.","Confirmation to preparing to shipped to delivered, plus live payment and credit state.")]];
   return <div>
-   <section className="hero"><h1>{L("بوابة طلبات الجملة للتجار المعتمدين","Wholesale ordering portal for approved retailers")}</h1>
-    <p>{L("أسعار شريحتك، الكراتين والحد الأدنى، حالة المخزون، إعادة طلب بضغطة واحدة، وتسعير جداول الكميات — بدون مكالمات ورسائل تأكيد طوال اليوم.","Your tier prices, cartons & MOQ, stock state, one-tap reorder, and BOQ quote pricing — without all-day confirmation calls and chats.")}</p>
-    <div className="row"><button className="btn" onClick={()=>go("apply")}>{L("اطلب فتح حساب تاجر","Apply for a retailer account")}</button>
-    <button className="btn ghost" onClick={()=>go("login")}>{L("تسجيل دخول التجار","Retailer login")}</button></div>
-    <p className="small">{L("الأسعار لا تظهر للزوار — تظهر فقط داخل حساب التاجر المعتمد وبشريحته.","Prices are never public — they appear only inside an approved retailer account, at that retailer's tier.")}</p></section>
+   <section className="hero"><div className="hero-grid">
+    <div>
+     <span className="eyebrow"><i></i>{L("بوابة التجار المعتمدين — الأسعار داخل الحساب فقط","Approved-retailer portal — prices inside accounts only")}</span>
+     <h1>{L("طلبات الجملة كلها","All your wholesale orders")} <span className="hl">{L("في مكان واحد","in one place")}</span>{L("، بدون مكالمات تأكيد"," — no confirmation calls")}</h1>
+     <p>{L("أسعار شريحتك، الكراتين والحد الأدنى، حالة المخزون في مخزنين، إعادة طلب بضغطة واحدة، وتسعير جداول الكميات BOQ — بدل جروبات الواتساب والتليجرام ورسائل التأكيد طوال اليوم.","Your tier prices, cartons & MOQ, stock across two warehouses, one-tap reorder, and BOQ quote pricing — instead of WhatsApp/Telegram groups and all-day confirmation chats.")}</p>
+     <div className="row" style={{marginTop:20}}>
+      <button className="btn" onClick={()=>go("apply")}>{L("اطلب فتح حساب تاجر","Apply for a retailer account")} ←</button>
+      <button className="btn ghost" onClick={()=>go("login")}>{L("تسجيل دخول التجار","Retailer login")}</button></div>
+     <div className="hero-stats">
+      <div><b>40+</b><span>{L("صنف بالكتالوج","catalogue items")}</span></div>
+      <div><b>2</b><span>{L("مخزن — القاهرة والجيزة","warehouses — Cairo & Giza")}</span></div>
+      <div><b>7 {L("أيام","days")}</b><span>{L("صلاحية عرض السعر","quote validity")}</span></div>
+      <div><b>A/B/C</b><span>{L("شرائح أسعار للتجار","retailer price tiers")}</span></div>
+     </div>
+    </div>
+    <div style={{position:"relative"}}>
+     <div className="float-card fc2">🏷 {L("شريحة B","Tier B")} <b>−8%</b></div>
+     <div className="mock" aria-hidden="true">
+      <div className="mock-head"><b>{L("لوحة التاجر","Retailer dashboard")}</b><span className="badge green">{L("حساب معتمد","Approved")}</span></div>
+      <div className="mock-kpis">
+       <div className="mock-kpi"><span>{L("طلبات جارية","Open orders")}</span><b>3</b> <em>▲</em></div>
+       <div className="mock-kpi"><span>{L("عروض بانتظارك","Quotes awaiting")}</span><b>1</b></div>
+       <div className="mock-kpi"><span>{L("الائتمان المستخدم","Credit used")}</span><b>28%</b></div>
+      </div>
+      <div className="bars">{[38,55,44,70,58,84,66,95,78,100].map((h,i)=><i key={i} style={{height:h+"%"}}></i>)}</div>
+      <div className="mock-row"><span className="mono">ORD-1042</span><span>{L("زيت عباد الشمس × ١٠ كراتين","Sunflower oil × 10 cartons")}</span><span className="badge amber">{L("بانتظار التأكيد","Pending")}</span></div>
+      <div className="mock-row"><span className="mono">QTE-207</span><span>{L("جدول كميات — ١٠ أصناف","BOQ — 10 lines")}</span><span className="badge blue">{L("قيد التسعير","Being priced")}</span></div>
+      <div className="mock-row"><span className="mono">ORD-1040</span><span>{L("أدوات وخردوات","Hardware")}</span><span className="badge green">{L("تم الشحن","Shipped")}</span></div>
+     </div>
+     <div className="float-card fc1">🔁 {L("إعادة طلب بضغطة","One-tap reorder")} <b>ORD-1041</b></div>
+    </div>
+   </div></section>
+
    <div className="grid">
-    {[["🧾",L("تسعير BOQ","BOQ quotes"),L("ارفع جدول الكميات أو اكتب الأصناف، واستلم عرضا مسعّرا صالحا ٧ أيام.","Upload a bill of quantities or type lines; get a priced quote valid 7 days.")],
-     ["🔁",L("إعادة طلب فورية","One-tap reorder"),L("كرر طلبك السابق مع تنبيه فوري بأي سعر تغيّر أو مخزون انخفض.","Repeat your last order with instant flags for price changes or low stock.")],
-     ["📦",L("كراتين وحد أدنى واضح","Clear cartons & MOQ"),L("محتوى الكرتونة والحد الأدنى وسعر شريحتك قبل ما تطلب.","Carton contents, MOQ and your tier price before you order.")],
-     ["🚚",L("متابعة الطلب","Order tracking"),L("من التأكيد للتجهيز للشحن للتسليم، وحالة الدفع والائتمان.","Confirmation to preparing to shipped to delivered, plus payment & credit state.")]
-    ].map((f,i)=><div className="card pad" key={i}><div style={{fontSize:34}}>{f[0]}</div><h3>{f[1]}</h3><p className="muted">{f[2]}</p></div>)}
+    {feats.map((f,i)=><div className="card feat" key={i}><div className="fic" style={{background:f[1]}}>{f[0]}</div><h3>{f[2]}</h3><p className="muted">{f[3]}</p></div>)}
    </div>
-   <div className="panel"><h3>{L("أقسام التوزيع","Distribution categories")}</h3>
-    <div className="row">{CATS.map(c=><span className="chip" key={c.id}>{c.icon} {ar?c.ar:c.en}</span>)}</div>
-    <p className="muted">{L("مخزنان: القاهرة والجيزة — توصيل للمحافظات برسوم وحد أدنى معلن لكل منطقة داخل الحساب.","Two warehouses: Cairo & Giza — governorate delivery with published fees and minimums inside the account.")}</p></div>
+
+   <div className="panel"><div className="row between"><h3 style={{margin:0}}>{L("أقسام التوزيع","Distribution categories")}</h3>
+    <span className="muted">{L("مخزنان: القاهرة والجيزة — توصيل للمحافظات برسوم وحد أدنى معلن لكل منطقة داخل الحساب.","Two warehouses: Cairo & Giza — governorate delivery with published fees and minimums inside the account.")}</span></div>
+    <div className="row" style={{marginTop:14}}>{CATS.map(c=><span className="chip" key={c.id}>{c.icon} {ar?c.ar:c.en}</span>)}</div></div>
+
+   <h2>{L("إزاي بتشتغل؟","How it works")}</h2>
+   <div className="steps">
+    {[[L("قدّم طلب حساب","Apply"),L("بيانات محلك وحجم طلباتك المتوقع في دقيقتين.","Your shop details and expected volume in two minutes.")],
+      [L("اعتماد وشريحة سعر","Approval & tier"),L("المبيعات تراجع وتعين شريحتك A أو B أو C وحد الائتمان.","Sales reviews and assigns your A/B/C tier and credit limit.")],
+      [L("اطلب بالكرتونة","Order by carton"),L("أسعار شريحتك والمخزون والحد الأدنى ظاهرين قبل الطلب.","Your tier prices, stock and MOQ visible before ordering.")],
+      [L("تأكيد ومتابعة","Confirm & track"),L("تأكيد، تجهيز، شحن، تسليم — وكل خطوة بإشعار.","Confirmed, preparing, shipped, delivered — notified at each step.")]]
+     .map((st,i)=><div className="step" key={i}><div className="num">{i+1}</div><h3>{st[0]}</h3><p className="muted" style={{margin:0}}>{st[1]}</p></div>)}
+   </div>
+
+   <h2>{L("شرائح أسعار التجار","Retailer price tiers")}</h2>
+   <div className="grid">
+    {[["A","−12%",L("للتجار الأعلى حجما","Highest-volume retailers"),0],
+      ["B","−8%",L("للمحلات النشطة بانتظام","Regularly active shops"),1],
+      ["C",L("سعر القائمة","List price"),L("للحسابات الجديدة","New accounts"),0]]
+     .map((t,i)=><div className={"card tier-card"+(t[3]?" hot":"")} key={i}>
+      <div className="tletter">{t[0]}</div><div className="price">{t[1]}</div>
+      <p className="muted">{t[2]}</p>
+      <p className="muted small">{L("خصم إضافي: ١٠+ كراتين −٣٪ · ٢٥+ كرتونة −٥٪","Extra: 10+ cartons −3% · 25+ cartons −5%")}</p></div>)}
+   </div>
+
+   <div className="cta-band"><div><h2>{L("جاهز تطلب بدون مكالمات؟","Ready to order without the calls?")}</h2>
+    <p>{L("قدّم طلب فتح حساب، وبعد الاعتماد هتشوف أسعار شريحتك وتطلب وتعيد طلبك وتسعّر جداول الكميات من مكان واحد.","Apply for an account; once approved you see your tier prices and can order, reorder and price BOQs from one place.")}</p></div>
+    <button className="btn" onClick={()=>go("apply")}>{L("اطلب فتح حساب تاجر","Apply for a retailer account")} ←</button></div>
   </div>;
  }
  function Apply(){
@@ -273,9 +327,13 @@ export default function Page(){
  function Dashboard(){
   const myOrders=db.orders.filter(o=>o.retailerId===me.id);
   const myQuotes=db.quotes.filter(q=>q.retailerId===me.id);
-  return <div><h2>{ar?me.nameAr:me.nameEn} — {L("شريحة","Tier")} {me.tier}</h2>
+  return <div><div className="pagehead"><div className="row"><span className="avatar">{(ar?me.nameAr:me.nameEn).slice(0,1)}</span>
+   <div><h2 style={{margin:0}}>{ar?me.nameAr:me.nameEn}</h2><span className="muted">{ar?me.cityAr:me.cityEn} · {L("شريحة","Tier")} {me.tier} (−{TIERS[me.tier]}%)</span></div></div>
+   <button className="btn" onClick={()=>go("catalogue")}>{L("طلب جديد","New order")} ←</button></div>
    <div className="kpis">
-    <div className="kpi"><span>{L("حد الائتمان","Credit limit")}</span><b>{fmt(me.creditLimit)} {L("ج","EGP")}</b><span>{L("المستخدم","Used")}: {fmt(me.creditUsed)}</span></div>
+    <div className="kpi"><span>{L("حد الائتمان","Credit limit")}</span><b>{fmt(me.creditLimit)} {L("ج","EGP")}</b>
+     <div className="progress"><i style={{width:Math.min(100,Math.round(me.creditUsed/me.creditLimit*100))+"%"}}></i></div>
+     <span className="sub">{L("المستخدم","Used")}: {fmt(me.creditUsed)} ({Math.round(me.creditUsed/me.creditLimit*100)}%)</span></div>
     <div className="kpi"><span>{L("طلبات جارية","Open orders")}</span><b>{myOrders.filter(o=>!["delivered","cancelled"].includes(o.status)).length}</b></div>
     <div className="kpi"><span>{L("عروض بانتظار قرارك","Quotes awaiting you")}</span><b>{myQuotes.filter(q=>q.status==="sent").length}</b></div>
     <div className="kpi"><span>{L("خصم شريحتك","Your tier discount")}</span><b>{TIERS[me.tier]}%</b></div>
@@ -310,9 +368,9 @@ export default function Page(){
     <button className="btn" onClick={()=>go("boq")}>{L("طلب تسعير صنف غير مدرج","Request an unlisted item")}</button></div>}
    <div className="grid">{list.map(p=>{const v=p.variants[0];const st=stockState(v);
     return <div className="card" key={p.id}>
-     <div className="visual" style={{background:p.color}}>{p.icon}<span>{L("صورة تجريبية","Demo image")}</span></div>
+     <div className="visual" style={{background:`linear-gradient(145deg,${p.color},${p.color}cc 55%,#0d1b33)`}}><span className="vsku mono">{p.sku}</span><div className="box">{p.icon}</div><span className="vtag">{L("صورة تجريبية","Demo image")}</span></div>
      <div className="pad"><h3>{ar?p.nameAr:p.nameEn}</h3>
-      <p className="muted">{p.sku} · {L(`الكرتونة ${p.unitsPerCarton} قطعة · حد أدنى ${p.moqCartons} كرتونة`,`${p.unitsPerCarton} units/carton · MOQ ${p.moqCartons} cartons`)}</p>
+      <div className="meta-chips"><span>📦 {p.unitsPerCarton} {L("قطعة/كرتونة","units/carton")}</span><span>MOQ {p.moqCartons} {L("كرتونة","cartons")}</span><span>{L("شريحة","Tier")} {me.tier}</span></div>
       <p><span className="price">{fmt(tierPrice(p,v,me.tier))} {L("ج/كرتونة","EGP/carton")}</span>
       {TIERS[me.tier]>0&&<span className="old">{fmt(p.listPrice)}</span>}</p>
       <p><span className={st==="in"?"badge green":st==="low"?"badge amber":"badge"}>{st==="in"?L("متوفر","In stock"):st==="low"?L("مخزون منخفض","Low stock"):L("غير متوفر","Out of stock")}</span></p>
@@ -326,7 +384,7 @@ export default function Page(){
   const price=tierPrice(p,v,me.tier,qty);
   return <div className="panel"><button className="btn ghost small noprint" onClick={()=>go("catalogue")}>← {L("الكتالوج","Catalogue")}</button>
    <div className="two" style={{marginTop:14}}>
-    <div><div className="visual" style={{background:p.color,height:220,borderRadius:12}}>{p.icon}<span>{L("صورة تجريبية","Demo image")}</span></div>
+    <div><div className="visual" style={{background:`linear-gradient(145deg,${p.color},${p.color}cc 55%,#0d1b33)`,height:230,borderRadius:16}}><span className="vsku mono">{v.sku}</span><div className="box" style={{width:118,height:96,fontSize:52}}>{p.icon}</div><span className="vtag">{L("صورة تجريبية","Demo image")}</span></div>
      <h2>{ar?p.nameAr:p.nameEn}</h2><p className="muted">{v.sku} · {L(`الكرتونة ${p.unitsPerCarton} قطعة`,`${p.unitsPerCarton} units per carton`)}</p>
      <div className="row">{p.variants.map((x,i)=><button key={x.id} className={"opt"+(i===vi?" on":"")} onClick={()=>setVi(i)}>{ar?x.labelAr:x.labelEn} · {stockState(x)==="out"?L("غير متوفر","out"):stockState(x)==="low"?L("منخفض","low"):L("متوفر","in stock")}</button>)}</div>
      <p><span className={st==="in"?"badge green":st==="low"?"badge amber":"badge"}>{st==="in"?L("متوفر","In stock"):st==="low"?L("مخزون منخفض","Low stock"):L("غير متوفر","Out of stock")}</span>
@@ -499,6 +557,14 @@ export default function Page(){
      <div className="kpi"><span>{L("طلبات تجار جديدة","New applications")}</span><b>{db.applications.filter(a=>a.status==="pending").length}</b></div>
      {role!=="warehouse"&&<div className="kpi"><span>{L("قيمة طلبات مؤكدة","Confirmed order value")}</span><b>{fmt(db.orders.filter(o=>["confirmed","preparing","shipped","delivered"].includes(o.status)).reduce((s,o)=>s+o.total,0))}</b></div>}
     </div>
+    <div className="panel"><div className="row between"><h3 style={{margin:0}}>{L("قيمة الطلبات حسب القسم","Order value by category")}</h3>
+     <span className="muted small">{L("بيانات تجريبية","Demo data")}</span></div>
+     {(()=>{const rows=CATS.map(c=>({c,total:db.orders.filter(o=>o.status!=="cancelled").flatMap(o=>o.lines).filter(l=>l.pid&&prod(l.pid)&&prod(l.pid).cat===c.id).reduce((s,l)=>s+l.qtyCartons*l.unitCartonPrice,0)}));
+      const mx=Math.max(...rows.map(r=>r.total),1);
+      return rows.map(r=><div key={r.c.id} style={{margin:"12px 0"}}><div className="row between"><span>{r.c.icon} {ar?r.c.ar:r.c.en}</span>
+       <b>{role==="warehouse"?"—":fmt(r.total)+" "+L("ج","EGP")}</b></div>
+       <div className="progress cyan"><i style={{width:Math.round(r.total/mx*100)+"%",background:r.c.color}}></i></div></div>);})()}
+    </div>
     <div className="two">
      <div className="panel"><h3>{L("أعلى التجار طلبا","Top retailers")}</h3>
       {topRetailers.map(x=><div className="row between" key={x.r.id}><span>{ar?x.r.nameAr:x.r.nameEn} ({x.r.tier})</span><b>{role==="warehouse"?"—":fmt(x.total)+" "+L("ج","EGP")}</b></div>)}</div>
@@ -623,14 +689,14 @@ export default function Page(){
  return <div>
   <div className="ribbon">{L("نموذج تجريبي D1 — بيانات وهمية بالكامل، ليست منتجات أو أسعار أي شركة حقيقية","D1 demo — fully fictional data, not any real company's products or prices")}</div>
   <header className="top"><div className="topin">
-   <div className="brand">{L("النور لتوزيع الجملة","Al-Noor Wholesale")}<small>WHOLESALE PORTAL · D1 DEMO</small></div>
+   <div className="brand"><span className="logo">📦</span><span>{L("النور لتوزيع الجملة","Al-Noor Wholesale")}<small>WHOLESALE PORTAL · D1 DEMO</small></span></div>
    <nav className="nav">
     {navItems.map(n=><button key={n[0]} className={view.name===n[0]?"on":""} onClick={()=>go(n[0])}>{n[1]}</button>)}
-    <button onClick={()=>setLang(ar?"en":"ar")}>{ar?"EN":"عربي"}</button>
+    <button className="langbtn" onClick={()=>setLang(ar?"en":"ar")}>{ar?"EN":"عربي"}</button>
     {session&&<button onClick={logout}>{L("خروج","Logout")}{me?" · "+me.tier:isAdmin?" · "+role:""}</button>}
    </nav></div></header>
   <main className="wrap">
-   {msg&&<div className="warn noprint">✅ {msg} <button className="btn ghost small" onClick={()=>setMsg("")}>✕</button></div>}
+   {msg&&<div className="toast noprint"><span>✅ {msg}</span><button className="btn ghost small" onClick={()=>setMsg("")}>✕</button></div>}
    {err&&<div className="warn noprint">⚠ <span className="err">{err}</span> <button className="btn ghost small" onClick={()=>setErr("")}>✕</button></div>}
    {view.name==="landing"&&<Landing/>}
    {view.name==="apply"&&<Apply/>}
